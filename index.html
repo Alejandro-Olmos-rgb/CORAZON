@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Alejandro Díaz Arrieta">
+    <title>Corazón Mágico ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        aside {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particula {
+            position: absolute;
+            animation: caer linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        main {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff69b4;
+            margin-top: 0;
+        }
+
+        .controles {
+            margin-bottom: 25px;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 25px;
+            border: 2px solid #ff2e63;
+            background: transparent;
+            color: #fff;
+            text-align: center;
+            outline: none;
+            width: 180px;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            background: #ff2e63;
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 10px;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #ff69b4;
+            transform: scale(1.05);
+        }
+
+        #corazonOutput {
+            font-family: monospace;
+            font-size: 22px;
+            line-height: 12px;
+            color: #ff2e63;
+            text-shadow: 0 0 10px rgba(255, 46, 99, 0.7);
+            font-weight: bold;
+            white-space: pre;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        #creditos {
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.3);
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <aside id="bg-lluvia"></aside>
+
+    <main>
+        <h1>Forma un corazón</h1>
+        
+        <div class="controles">
+            <input type="text" id="nombreInput" placeholder="Escribe un nombre..." maxlength="10">
+            <button onclick="iniciarMagia()">Crear ❤️</button>
+        </div>
+
+        <pre id="corazonOutput"></pre>
+        
+        <p id="creditos">© 2026 Alejandro Olmos Contreras</p>
+    </main>
+
+    <script>
+        const output = document.getElementById('corazonOutput');
+        const input = document.getElementById('nombreInput');
+        let intervaloDrawing;
+
+        function crearFondo() {
+            const container = document.getElementById('bg-lluvia');
+            const icons = ['❤️', '💋', '💖'];
+            for(let i = 0; i < 40; i++) {
+                let p = document.createElement('span');
+                p.className = 'particula';
+                p.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                p.style.animationDelay = Math.random() * 5 + 's';
+                p.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                container.appendChild(p);
+            }
+        }
+
+        const patronVideo = [
+            "      @@@@@@@@      @@@@@@@@      ",
+            "    @@@@@@@@@@@@  @@@@@@@@@@@@    ",
+            "   @@@@@@@@@@@@@@@@@@@@@@@@@@@@   ",
+            "  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  ",
+            "  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  ",
+            "  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  ",
+            "   @@@@@@@@@@@@@@@@@@@@@@@@@@@@   ",
+            "    @@@@@@@@@@@@@@@@@@@@@@@@@@    ",
+            "      @@@@@@@@@@@@@@@@@@@@@@      ",
+            "        @@@@@@@@@@@@@@@@@@        ",
+            "          @@@@@@@@@@@@@@          ",
+            "            @@@@@@@@@@            ",
+            "              @@@@@@              ",
+            "                @@                ",
+            "                                  "
+        ];
+
+        function iniciarMagia() {
+            const nombreRaw = input.value.trim();
+            if (!nombreRaw) {
+                alert("Por favor, escribe un nombre primero.");
+                return;
+            }
+
+            clearInterval(intervaloDrawing);
+            output.innerText = "";
+            
+            const nombre = nombreRaw + " "; 
+            
+            let j = 0; 
+            let k = 0; 
+
+            intervaloDrawing = setInterval(() => {
+                if (j < patronVideo.length) {
+                    let lineaActual = patronVideo[j];
+                    let lineaGenerada = "";
+                    
+                    for (let char of lineaActual) {
+                        if (char === '@') {
+                            lineaGenerada += nombre[k % nombre.length];
+                            k++;
+                        } else {
+                            lineaGenerada += " ";
+                        }
+                    }
+                    output.innerText += lineaGenerada + "\n";
+                    j++;
+                } else {
+                    clearInterval(intervaloDrawing);
+                }
+            }, 100);
+        }
+
+        crearFondo();
+    </script>
+</body>
+</html>
